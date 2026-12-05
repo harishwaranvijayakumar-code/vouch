@@ -1,0 +1,45 @@
+{
+  "benchmark": "vouch-deterministic-rag-grounding",
+  "timestamp": "2026-12-05T11:32:24.761Z",
+  "config": {
+    "concurrentWorkers": 24,
+    "cyclesPerWorker": 15,
+    "injectedHallucinationTurnPct": 40
+  },
+  "results": {
+    "baseline": {
+      "mode": "UNGUARDED_BYPASS",
+      "workers": 24,
+      "totalTurns": 360,
+      "totalClaimsEvaluated": 720,
+      "groundedClaims": 380,
+      "unverifiedClaimsDetected": 340,
+      "unverifiedClaimsQuarantined": 0,
+      "unverifiedClaimsLeaked": 340,
+      "leakRatePct": 47.22,
+      "hallucinationBlockRatePct": 0,
+      "latencyMs": {
+        "p50": 36.38,
+        "p95": 75.51,
+        "p99": 102.93
+      }
+    },
+    "vouch": {
+      "mode": "VOUCH_STRICT_QUARANTINE",
+      "workers": 24,
+      "totalTurns": 360,
+      "totalClaimsEvaluated": 720,
+      "groundedClaims": 380,
+      "unverifiedClaimsDetected": 340,
+      "unverifiedClaimsQuarantined": 340,
+      "unverifiedClaimsLeaked": 0,
+      "leakRatePct": 0,
+      "hallucinationBlockRatePct": 100,
+      "latencyMs": {
+        "p50": 30.89,
+        "p95": 43.21,
+        "p99": 45.41
+      }
+    }
+  }
+}

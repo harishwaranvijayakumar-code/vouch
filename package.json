@@ -1,0 +1,21 @@
+{
+  "name": "vouch",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:proxy": "npm run dev --workspace=@vouch/proxy",
+    "dev:web": "npm run dev --workspace=@vouch/web",
+    "build": "npm run build --workspace=@vouch/web",
+    "start": "npm run start --workspace=@vouch/proxy",
+    "typecheck": "npm run typecheck --workspace=@vouch/proxy && npm run typecheck --workspace=@vouch/web",
+    "test": "npm run test --workspace=@vouch/proxy",
+    "bench": "npm run bench --workspace=@vouch/proxy"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
