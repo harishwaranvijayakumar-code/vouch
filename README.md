@@ -42,22 +42,12 @@ Vouch enforces four core guarantees across every verification turn:
 Vouch pairs a **Nest.js control plane** (grounding enforcement policy, overlap thresholds, synthetic hallucination injection, and circuit-breaker configuration) with a low-latency **Express.js wire data plane** (`POST /api/verify`, `POST /api/rag-turn`, `250 ms` Server-Sent Events at `GET /events`, and static hosting for the exported Next.js 15 UI).
 
 ```mermaid
-flowchart LR
-    Client["Caller / RAG Orchestrator<br/>(pipelineId)"]
-    Wire["Express.js Wire Plane<br/>(/api/verify, /api/rag-turn, /events)"]
-    Control["Nest.js Control Plane<br/>(/admin/policy, /admin/traffic)"]
-    Verifier["Deterministic Claim Verifier<br/>(Atomic Split + Numeric/Span Entailment)"]
-    Lua["Redis / Upstash Lua Gate<br/>(EVAL Audit + Hallucination Breaker)"]
-    Output["Quarantined Response<br/>(Span-Attributed Claims Only)"]
-
-    Client -->|"Candidate Answer + Chunks"| Wire
-    Wire --> Verifier
-    Verifier -->|"1. Update Grounding Counters"| Lua
-    Lua -->|"2. Breaker & Audit State"| Verifier
-    Verifier -->|"3. Strip Unverified Claims"| Output
-    Output --> Client
-
-    Control -->|"Update Policy & Fault Rate"| Wire
+flowchart TD
+    Client["Caller / RAG Orchestrator<br/>(pipelineId)"] -->|"Candidate Answer + Chunks"| Wire["Express.js Wire Plane<br/>(/api/verify · /api/rag-turn · /events)"]
+    Control["Nest.js Control Plane<br/>(/admin/policy · /admin/traffic)"] -->|"Policy & Fault Rate"| Wire
+    Wire --> Verifier["Deterministic Claim Verifier<br/>(Atomic Split + Numeric/Span Entailment)"]
+    Verifier <-->|"Atomic EVAL"| Lua[("Redis / Upstash Lua Gate<br/>(Audit + Hallucination Breaker)")]
+    Verifier -->|"Span-Attributed Only"| Output["Quarantined Response<br/>(Verified Claims Returned)"]
 ```
 
 ### Repository Layout
